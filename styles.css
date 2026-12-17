@@ -310,8 +310,6 @@ mark { background: var(--accent); color: var(--ink); padding: 0 .18em; border-ra
 .money__h { margin-top: 32px; }
 .fund sup a { color: var(--accent); }
 .reflist a { overflow-wrap: anywhere; }
-.mkt__why { margin: -8px 0 40px; }
-.mkt__ai { font-size: 16.5px; max-width: 70ch; margin: 0 0 32px; }
 
 /* Progress */
 .progress { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 7vw, 112px); }
@@ -369,14 +367,6 @@ mark { background: var(--accent); color: var(--ink); padding: 0 .18em; border-ra
 .stack__key b { font-weight: 750; font-variant-numeric: tabular-nums; }
 
 /* Market */
-.mkt { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(32px, 6vw, 96px); margin-bottom: 80px; }
-.mkt__figs { margin: 0; }
-.mkt__fig { display: flex; flex-direction: column-reverse; padding: 22px 0; border-top: 1px solid var(--rule); }
-.mkt__fig--first { border-top: 2px solid var(--ink); }
-.mkt__fig dd { margin: 0 0 8px; font-size: clamp(36px, 4.4vw, 60px); line-height: .95; font-weight: 800; font-stretch: 120%; letter-spacing: -0.035em; }
-.mkt__fig dt { font-size: 15.5px; color: var(--deep); max-width: 54ch; }
-.mkt__who p { font-size: 16.5px; }
-.combo { margin-top: 48px; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; max-width: 62ch; font-weight: 500; }
 
 /* Mission */
 .mvv { display: grid; grid-template-columns: 160px 1fr; gap: 0 48px; }
@@ -384,7 +374,7 @@ mark { background: var(--accent); color: var(--ink); padding: 0 .18em; border-ra
 .mvv__mission, .mvv__vision, .values { border-top: 2px solid var(--ink); padding: 8px 0 56px; margin: 0; }
 .mvv__mission { font-size: clamp(30px, 3.8vw, 52px); line-height: 1.05; font-weight: 800; font-stretch: 115%; letter-spacing: -0.03em; max-width: 22ch; text-wrap: balance; }
 .mvv__vision { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 600; font-stretch: 108%; letter-spacing: -0.015em; max-width: 30ch; text-wrap: balance; }
-.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-top: 14px; padding-bottom: 0; }
+.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-top: 20px; padding-bottom: 0; counter-reset: v; }
 .values dt { font-size: 20px; font-weight: 750; font-stretch: 108%; margin-bottom: 6px; }
 .values dd { margin: 0; font-size: 16px; color: var(--deep); }
 
@@ -561,3 +551,44 @@ mark { background: var(--accent); color: var(--ink); padding: 0 .18em; border-ra
 .coach__photo { flex: 0 0 auto; width: 96px; height: 96px; border-radius: 8px; overflow: hidden; display: block; }
 .coach__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .coach p { margin: 0; }
+
+/* ---- market and mission: scannable layouts ---- */
+.mkt__why { margin: -8px 0 48px; }
+.mk__sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(24px, 4vw, 56px); margin: 0 0 14px; }
+.mk__size { border-top: 1px solid var(--rule); padding-top: 14px; }
+.mk__size--first { border-top: 2px solid var(--ink); }
+.mk__size dt { font-size: 13.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); }
+.mk__n { margin: 10px 0 8px; font-size: clamp(34px, 3.9vw, 54px); line-height: .98; font-weight: 800; font-stretch: 120%; letter-spacing: -0.035em; white-space: nowrap; }
+.mk__d { margin: 0; font-size: 15.5px; line-height: 1.45; color: var(--deep); max-width: 36ch; }
+.mk__fine { font-size: 14px; color: var(--deep); max-width: 80ch; margin: 0 0 clamp(56px, 7vw, 88px); }
+.mk__block { margin: 0 0 clamp(56px, 7vw, 88px); }
+.mk__h { font-size: 22px; font-weight: 750; font-stretch: 112%; letter-spacing: -0.01em; margin: 0 0 18px; padding-top: 14px; border-top: 2px solid var(--ink); }
+.rows { margin: 0; }
+.rows > div { display: grid; grid-template-columns: 210px 1fr; gap: 24px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.rows > div:first-child { border-top: 0; padding-top: 0; }
+.rows dt { font-weight: 700; color: var(--deep); }
+.rows dd { margin: 0; font-size: 18px; line-height: 1.5; max-width: 66ch; }
+.rows dd strong { font-weight: 700; }
+.stat { display: grid; grid-template-columns: auto 1fr; gap: 12px clamp(24px, 4vw, 56px); align-items: center; margin: 0 0 24px; }
+.stat__n { margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: .9; font-weight: 800; font-stretch: 122%; letter-spacing: -0.04em; white-space: nowrap; }
+.stat__t { margin: 0; font-size: 19px; line-height: 1.45; max-width: 44ch; }
+.mk__pos { margin: 0; font-size: 19px; line-height: 1.5; max-width: 66ch; padding-top: 18px; border-top: 1px solid var(--rule); }
+.three { margin-top: clamp(56px, 7vw, 88px); }
+.three__lead { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.2; font-weight: 750; font-stretch: 108%; letter-spacing: -0.015em; max-width: 30ch; margin: 0 0 24px; }
+.three__list { list-style: none; counter-reset: t; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(24px, 4vw, 56px); }
+.three__list li { counter-increment: t; border-top: 2px solid var(--ink); padding-top: 12px; font-size: 18px; font-weight: 650; line-height: 1.3; }
+.three__list li::before { content: counter(t); display: block; font-weight: 800; font-stretch: 120%; font-size: 14px; color: var(--deep); margin-bottom: 8px; }
+.three__note { font-size: 16px; color: var(--deep); max-width: 66ch; margin: 0; }
+.mvv__mission mark { padding: 0 .12em; }
+.mvv__vision { max-width: 34ch; }
+.mvv__not { display: block; color: var(--deep); font-weight: 500; opacity: .8; margin-bottom: .35em; }
+.mvv__yes { display: block; font-weight: 800; }
+.values > div { counter-increment: v; border-top: 1px solid var(--ink); padding-top: 14px; }
+.values > div::before { content: "0" counter(v); display: block; font-weight: 800; font-stretch: 120%; font-size: 14px; color: var(--deep); margin-bottom: 10px; }
+@media (max-width: 860px) {
+  .mk__sizes { grid-template-columns: 1fr; gap: 26px 0; }
+  .mk__n { white-space: normal; }
+  .rows > div { grid-template-columns: 1fr; gap: 4px; }
+  .stat { grid-template-columns: 1fr; }
+  .three__list { grid-template-columns: 1fr; gap: 18px 0; }
+}
