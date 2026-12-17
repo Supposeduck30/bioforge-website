@@ -1,0 +1,7 @@
+*.md
+!README.md
+CLAIMS_AUDIT*
+v[0-9]-*
+*.zip
+*.csv
+.env
