@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our model | BioForge</title>
+  <meta name="description" content="How BioForge redesigns therapeutic peptides, shown in four short views.">
+
+  <!-- SEARCH VISIBILITY: this line hides the site from search engines.
+       Judges can still open it by direct link. Delete it to make the site findable. -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BioForge: engineering therapeutics around the infrastructure communities already have">
+  <meta property="og:description" content="BioForge redesigns peptide drugs to be easier for microbes to make and less prone to breaking down. Our Chlorotoxin lead: 20.3% lower predicted metabolic burden and no flagged chemical weak spots.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14251D">
+
+  <script>
+    /* Palette test toggle: apply the saved choice before first paint. */
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("palette");
+        var p = q || localStorage.getItem("bf-palette");
+        if (p === "a" || p === "b") document.documentElement.setAttribute("data-palette", p);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"></noscript>
+  <link rel="stylesheet" href="styles.css">
+  <script src="molecule.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Proposed mark (TODO: approve or replace with the team's logo) -->
+    <symbol id="mark" viewBox="0 0 32 32">
+      <path d="M5 22 L12 10 L19 22 L26 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="5" cy="22" r="3.6" fill="currentColor"/>
+      <circle cx="12" cy="10" r="3.6" fill="currentColor"/>
+      <circle cx="19" cy="22" r="3.6" fill="currentColor"/>
+      <circle cx="26" cy="11" r="4.4" fill="var(--accent)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="index.html" aria-label="BioForge, home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
+      <span>BioForge</span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav aria-label="Main">
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="model.html" aria-current="page">Our model</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="index.html#team">Team</a></li>
+        <li><a class="nav__cta" href="index.html#contact">Propose a pilot</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="sec dark pagetop" id="model" aria-labelledby="model-title">
+  <div class="wrap">
+    <h1 id="model-title" class="h2 h2--wide">Hold the factory fixed. Make the molecule the variable.</h1>
+    <p class="lead lead--dark">Four short views of the same idea. Drag the molecules to rotate them.</p>
+
+    <div class="tabs" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Model views">
+        <button role="tab" id="tab-redesign" aria-controls="panel-redesign" aria-selected="true">Before and after</button>
+        <button role="tab" id="tab-invert" aria-controls="panel-invert" aria-selected="false" tabindex="-1">The inversion</button>
+        <button role="tab" id="tab-atp" aria-controls="panel-atp" aria-selected="false" tabindex="-1">The hidden cost</button>
+        <button role="tab" id="tab-pareto" aria-controls="panel-pareto" aria-selected="false" tabindex="-1">Pareto explorer</button>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-invert" aria-labelledby="tab-invert" hidden>
+        <div class="invert">
+          <div class="seg invert__switch" role="radiogroup" aria-label="Approach">
+            <button role="radio" aria-checked="false" data-mode="conv">Conventional engineering</button>
+            <button role="radio" aria-checked="true" data-mode="bf">BioForge</button>
+          </div>
+          <div class="invert__stage" data-mode="bf">
+            <svg viewBox="0 0 760 250" class="invert__svg" role="img" aria-labelledby="invert-desc">
+              <desc id="invert-desc">Conventional engineering keeps the drug fixed and modifies the production microbe. BioForge keeps the microbe fixed and modifies the drug's sequence.</desc>
+              <g class="inv-microbe">
+                <rect x="40" y="60" width="260" height="130" rx="65" class="inv-shape"/>
+                <g class="inv-gears"><circle cx="120" cy="125" r="14"/><circle cx="170" cy="106" r="10"/><circle cx="216" cy="134" r="16"/></g>
+                <text x="170" y="228" text-anchor="middle" class="inv-label">Production microbe</text>
+                <text x="170" y="38" text-anchor="middle" class="inv-state" data-microbe-state>Fixed</text>
+              </g>
+              <path d="M322 125 H 432 M424 117 L436 125 L424 133" class="inv-arrow"/>
+              <text x="378" y="110" text-anchor="middle" class="inv-small">produces</text>
+              <g class="inv-peptide">
+                <g class="inv-chain">
+                  <circle cx="480" cy="125" r="14"/><circle cx="516" cy="107" r="14"/><circle cx="552" cy="125" r="14" class="inv-var"/><circle cx="588" cy="107" r="14"/><circle cx="624" cy="125" r="14" class="inv-var"/><circle cx="660" cy="107" r="14"/><circle cx="696" cy="125" r="14"/>
+                </g>
+                <text x="588" y="228" text-anchor="middle" class="inv-label">Therapeutic peptide</text>
+                <text x="588" y="38" text-anchor="middle" class="inv-state" data-peptide-state>Optimized</text>
+              </g>
+            </svg>
+            <p class="invert__cap" data-caption aria-live="polite">BioForge: the production organism stays fixed, and the therapeutic peptide itself becomes the optimization variable. The design accounts for the resources the microbe needs to build it.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-redesign" aria-labelledby="tab-redesign">
+        <div class="ba">
+          <div class="seg" role="radiogroup" aria-label="Peptide target">
+            <button role="radio" aria-checked="true" data-target="ctx">Chlorotoxin</button>
+            <button role="radio" aria-checked="false" data-target="plec">Plectasin</button>
+          </div>
+          <div class="ba__views">
+            <figure class="ba__fig"><figcaption class="ba__rowlbl">Original</figcaption><canvas class="mol" data-strip="wt" role="img" tabindex="0" aria-label=""></canvas></figure>
+            <figure class="ba__fig"><figcaption class="ba__rowlbl ba__rowlbl--acc">Lead redesign</figcaption><canvas class="mol" data-strip="lead" role="img" tabindex="0" aria-label=""></canvas></figure>
+          </div>
+          <p class="note">Schematic 3D. Drag either view to rotate both, or use the arrow keys. Residues are abstracted, and the shape, positions and counts are illustrative. It is not a predicted or experimental structure, and actual sequences are not published.</p>
+          <dl class="ba__metrics" data-metrics aria-live="polite"></dl>
+        </div>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-atp" aria-labelledby="tab-atp" hidden>
+        <div class="atp">
+          <div>
+            <h3 class="h3 h3--big">Not every amino acid costs the microbe the same.</h3>
+            <p>Under our accounting convention, lysine takes about 30.3 units of the cell's energy currency (ATP-equivalents) to build, versus 15.3 for glutamate and 11.7 for alanine. The standard chemistry rules of thumb used to pick candidates (physicochemical proxies) don't account for that cost.</p>
+            <p>So candidates picked with those rules can still be full of expensive building blocks while looking good on paper. BioForge builds the microbe's cost into the design.</p>
+          </div>
+          <figure class="atp__chart">
+            <svg viewBox="0 0 420 200" role="img" aria-labelledby="atp-title atp-desc">
+              <title id="atp-title">ATP-equivalents needed to synthesize three amino acids</title>
+              <desc id="atp-desc">Lysine 30.3, glutamate 15.3, alanine 11.7 ATP-equivalents.</desc>
+              <g class="bars-atp"></g>
+            </svg>
+            <figcaption class="note">ATP-equivalents per residue, under BioForge's accounting convention.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-pareto" aria-labelledby="tab-pareto" hidden>
+        <div class="pareto" data-pareto>
+          <div class="seg" role="radiogroup" aria-label="Pareto target">
+            <button role="radio" aria-checked="true" data-ptarget="ctx">Chlorotoxin, 114 on the front</button>
+            <button role="radio" aria-checked="false" data-ptarget="plec">Plectasin, 97 on the front</button>
+          </div>
+          <div class="pareto__plot" data-pareto-plot></div>
+          <div class="todo todo--dark" data-pareto-empty>
+            <p class="todo__tag">TODO</p>
+            <p>The Pareto front renders here from the team's real optimizer output. Replace <code>data/pareto.json</code> (format in <code>data/README.md</code>) and this switches on. No points are drawn until then.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="more more--dark"><a href="research.html#results">Full results and checks</a> <span class="sep">&middot;</span> <a href="index.html#contact">Propose a pilot</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot dark">
+  <div class="wrap foot__in">
+    <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>BioForge</span></a>
+    <p>Conrad Challenge 2026–27 entry, Health &amp; Nutrition. Sequences shown are schematic. No patent is claimed; provisional filing is planned.</p>
+    <p>© 2026 BioForge</p>
+  </div>
+</footer>
+
+<!-- TESTING ONLY: palette switcher. Delete this block (and the matching JS/CSS) before submitting. -->
+<div class="palette" role="group" aria-label="Color palette (testing)">
+  <span class="palette__lbl">Palette</span>
+  <button type="button" data-set-palette="a" aria-pressed="true"><i style="background:#14251D"></i><i style="background:#365C43"></i><i style="background:#A3E635"></i>A</button>
+  <button type="button" data-set-palette="b" aria-pressed="false"><i style="background:#192321"></i><i style="background:#465B53"></i><i style="background:#C7A76C"></i>B</button>
+</div>
+</body>
+</html>

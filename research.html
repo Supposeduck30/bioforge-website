@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | BioForge</title>
+  <meta name="description" content="BioForge methods, results and limits, business model, market and references.">
+
+  <!-- SEARCH VISIBILITY: this line hides the site from search engines.
+       Judges can still open it by direct link. Delete it to make the site findable. -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BioForge: engineering therapeutics around the infrastructure communities already have">
+  <meta property="og:description" content="BioForge redesigns peptide drugs to be easier for microbes to make and less prone to breaking down. Our Chlorotoxin lead: 20.3% lower predicted metabolic burden and no flagged chemical weak spots.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14251D">
+
+  <script>
+    /* Palette test toggle: apply the saved choice before first paint. */
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("palette");
+        var p = q || localStorage.getItem("bf-palette");
+        if (p === "a" || p === "b") document.documentElement.setAttribute("data-palette", p);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"></noscript>
+  <link rel="stylesheet" href="styles.css">
+  <script src="molecule.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Proposed mark (TODO: approve or replace with the team's logo) -->
+    <symbol id="mark" viewBox="0 0 32 32">
+      <path d="M5 22 L12 10 L19 22 L26 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="5" cy="22" r="3.6" fill="currentColor"/>
+      <circle cx="12" cy="10" r="3.6" fill="currentColor"/>
+      <circle cx="19" cy="22" r="3.6" fill="currentColor"/>
+      <circle cx="26" cy="11" r="4.4" fill="var(--accent)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="index.html" aria-label="BioForge, home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
+      <span>BioForge</span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav aria-label="Main">
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="model.html">Our model</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="index.html#team">Team</a></li>
+        <li><a class="nav__cta" href="index.html#contact">Propose a pilot</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="sec pagetop2" aria-labelledby="res-title">
+  <div class="wrap">
+    <h1 id="res-title" class="h2 h2--wide">The research and business detail behind BioForge.</h1>
+    <p class="lead">The home page in full: the problem, the method, the results and their limits, the business model, the market and every source.</p>
+    <ul class="jump" aria-label="On this page">
+      <li><a href="#problem">Problem</a></li><li><a href="#how">Method</a></li><li><a href="#results">Results</a></li><li><a href="#proven">Progress</a></li><li><a href="#business">Business</a></li><li><a href="#market">Market</a></li><li><a href="#references">References</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec tint" id="problem" aria-labelledby="problem-title">
+  <div class="wrap">
+    <h2 id="problem-title" class="h2 h2--wide">A therapeutic means little to a patient who can't afford it, or who lives somewhere it can't reliably reach.</h2>
+
+    <div class="problem">
+      <div class="problem__big">
+        <p class="giant">60%</p>
+        <p class="problem__cap">Median share of out-of-pocket healthcare spending that people living in poverty put toward medicines of all kinds, according to the WHO and World Bank.<sup><a href="#ref-1">1</a></sup></p>
+      </div>
+      <div class="problem__text">
+        <p class="lead">The communities that need affordable therapeutics most are often the least profitable to serve. Peptide drugs make it worse in two ways.</p>
+        <h3 class="h3">Factories only pay off at huge scale</h3>
+        <p>Centralized manufacturing depends on economies of scale, which makes smaller regional facilities less competitive and less attractive to investors.</p>
+        <h3 class="h3">Degradation forces a cold chain</h3>
+        <p>Chemical degradation creates storage and refrigeration requirements that complicate distribution in resource-constrained communities. Vaccines show how much health systems want out of cold storage: in a WHO-supported consultation, 33 countries (30 of them low- or middle-income) were willing to accept product trade-offs to get rid of ultra-cold vaccine storage.<sup><a href="#ref-2">2</a></sup></p>
+      </div>
+    </div>
+
+    <p class="problem__then">Lower production burden and fewer chemical weak spots could improve the economics of regional biotech facilities, and so encourage investment in manufacturing closer to underserved communities. That is the change BioForge is built for.</p>
+
+    <p class="quote">Our opportunity is not simply to make pharmaceuticals cheaper. It is to make serving historically underserved markets economically worthwhile.</p>
+  </div>
+</section>
+
+<section class="sec" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="how__head">
+      <h2 id="how-title" class="h2">Four computational steps turn one known peptide into a ranked set of redesigns.</h2>
+      <p class="define"><dfn>Metabolic burden</dfn> is how much making the peptide slows the growth of the microbe that produces it. Our bet: a microbe that spends less on each peptide has more capacity left to grow and produce, which could mean more drug per batch. And a peptide with fewer chemical weak spots could depend less on refrigeration.</p>
+    </div>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step__n">1</span>
+        <svg class="step__viz" viewBox="0 0 160 90" aria-hidden="true"><g class="v-cell"><ellipse cx="80" cy="45" rx="64" ry="32"/><circle cx="56" cy="40" r="5"/><circle cx="80" cy="54" r="5"/><circle cx="104" cy="38" r="5"/><path d="M61 42 L75 52 M85 52 L99 40"/></g></svg>
+        <h3 class="h3">Model the microbe</h3>
+        <p>A computer model of the whole metabolism of <i>E. coli</i>, the production microbe we model, predicts how much burden each candidate sequence would add.</p>
+        <p class="step__tools">iML1515 metabolic model<sup><a href="#ref-17">17</a></sup>, COBRApy<sup><a href="#ref-18">18</a></sup></p>
+      </li>
+      <li class="step">
+        <span class="step__n">2</span>
+        <svg class="step__viz" viewBox="0 0 160 90" aria-hidden="true"><g class="v-seq"><rect x="8" y="22" width="18" height="18"/><rect x="30" y="22" width="18" height="18"/><rect x="52" y="22" width="18" height="18" class="v-acc"/><rect x="74" y="22" width="18" height="18"/><rect x="96" y="22" width="18" height="18" class="v-acc"/><rect x="118" y="22" width="18" height="18"/><rect x="140" y="22" width="12" height="18"/><rect x="8" y="50" width="18" height="18" class="v-ghost"/><rect x="30" y="50" width="18" height="18" class="v-ghost"/><rect x="52" y="50" width="18" height="18" class="v-ghost"/><rect x="74" y="50" width="18" height="18" class="v-ghost"/><rect x="96" y="50" width="18" height="18" class="v-ghost"/><rect x="118" y="50" width="18" height="18" class="v-ghost"/><rect x="140" y="50" width="12" height="18" class="v-ghost"/></g></svg>
+        <h3 class="h3">Propose sequences</h3>
+        <p>A protein-design model suggests amino-acid swaps that fit the original peptide's backbone, so each redesign should keep the same 3D shape.</p>
+        <p class="step__tools">ProteinMPNN<sup><a href="#ref-15">15</a></sup></p>
+      </li>
+      <li class="step">
+        <span class="step__n">3</span>
+        <svg class="step__viz" viewBox="0 0 160 90" aria-hidden="true"><g class="v-pareto"><path d="M14 8 V80 H154" class="v-axis"/><circle cx="40" cy="64" r="3"/><circle cx="60" cy="58" r="3"/><circle cx="52" cy="72" r="3"/><circle cx="86" cy="62" r="3"/><circle cx="104" cy="70" r="3"/><circle cx="76" cy="48" r="3"/><path d="M28 18 Q 92 22 138 66" class="v-front"/><circle cx="42" cy="20" r="4.5" class="v-acc"/><circle cx="82" cy="30" r="4.5" class="v-acc"/><circle cx="114" cy="46" r="4.5" class="v-acc"/><circle cx="132" cy="62" r="4.5" class="v-acc"/></g></svg>
+        <h3 class="h3">Find the best trade-offs</h3>
+        <p>An optimizer balances production cost against shape fit and keeps every best trade-off (the "Pareto front"): designs where neither goal can improve without the other getting worse. The result is a menu of options, not one answer.</p>
+        <p class="step__tools">Graph-enhanced NSGA-II<sup><a href="#ref-19">19</a></sup></p>
+      </li>
+      <li class="step">
+        <span class="step__n">4</span>
+        <svg class="step__viz" viewBox="0 0 160 90" aria-hidden="true"><g class="v-check"><path d="M24 56 C 36 14, 68 14, 80 46 S 122 78, 136 34" class="v-fold"/><path d="M44 30 Q 80 0 114 58" class="v-ss"/><circle cx="44" cy="30" r="4.5"/><circle cx="114" cy="58" r="4.5"/></g></svg>
+        <h3 class="h3">Screen for weak spots and shape</h3>
+        <p>Candidates are checked for three common ways peptides chemically break down in storage (oxidation, deamidation and isomerization).<sup><a href="#ref-20">20</a></sup> The cysteines, which form the bonds that hold the peptide's shape, and selected functional residues, the amino acids important to how the drug works, are never changed. Folding, shape and bond checks then confirm the shape survives.<sup><a href="#ref-16">16</a></sup></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec tint" id="results" aria-labelledby="results-title">
+  <div class="wrap">
+    <h2 id="results-title" class="h2 h2--wide">Predicted burden and chemical weak spots went down together, in the same designs.</h2>
+
+    <h3 class="h3 peps__title">The two test peptides</h3>
+    <dl class="peps">
+      <div>
+        <dt>Plectasin</dt>
+        <dd>A peptide antibiotic first found in a fungus. Earlier research showed it can be produced in microbes at commercially relevant levels while keeping its antibacterial activity, which makes it a good test of whether redesign can improve production further.<sup><a href="#ref-6">6</a></sup> 40 residues, 6 cysteines (3 bonds). No structure checks exist for it yet.</dd>
+      </div>
+      <div>
+        <dt>Chlorotoxin</dt>
+        <dd>A small scorpion toxin that blocks chloride channels.<sup><a href="#ref-23">23</a></sup> 36 residues, 8 cysteines whose four disulfide bonds hold its shape, and that structure is well studied.<sup><a href="#ref-21">21</a>,<a href="#ref-23">23</a></sup> It belongs to a scaffold class noted for thermal and proteolytic stability, which we kept intact.<sup><a href="#ref-22">22</a></sup> <span class="todo-chip">TODO</span>One line on why the team picked it.</dd>
+      </div>
+    </dl>
+
+    <div class="funnel" role="img" aria-label="7,628 redesigns evaluated, 211 best trade-offs, 2 selected leads, one per peptide.">
+      <div><span class="funnel__n">7,628</span><span>redesigns evaluated</span></div>
+      <span class="funnel__arrow" aria-hidden="true">→</span>
+      <div><span class="funnel__n">211</span><span>best trade-offs</span></div>
+      <span class="funnel__arrow" aria-hidden="true">→</span>
+      <div><span class="funnel__n"><mark>2</mark></span><span>selected leads, one per peptide</span></div>
+    </div>
+
+    <div class="charts">
+      <figure class="chart">
+        <figcaption><strong>Both leads cut predicted burden: 20.3% for Chlorotoxin, 24.7% for Plectasin.</strong> Dark bars are the leads we selected. Light bars are the single most extreme designs, which we don't feature: they lean on small, cheap residues (glycine, alanine, serine), like the design that failed every shape check in an earlier folding round.</figcaption>
+        <svg viewBox="0 0 520 210" role="img" aria-labelledby="c1t c1d" data-chart="burden">
+          <title id="c1t">Predicted metabolic burden reduction by target</title>
+          <desc id="c1d">Chlorotoxin: maximum 24.5%, selected lead 20.3%. Plectasin: maximum 27.8%, selected lead 24.7%.</desc>
+        </svg>
+      </figure>
+      <figure class="chart">
+        <figcaption><strong>Both leads take the degradation liability index to zero.</strong> The index is a weighted score of the chemically fragile sites our screen flags: higher is worse, and 0 means none are left. Open circle is the original; filled is the lead.</figcaption>
+        <svg viewBox="0 0 520 210" role="img" aria-labelledby="c2t c2d" data-chart="degr">
+          <title id="c2t">Degradation liability index, original vs lead</title>
+          <desc id="c2d">Chlorotoxin lead: 3.50 to 0. Plectasin lead: 5.25 to 0.</desc>
+        </svg>
+      </figure>
+    </div>
+    <div class="stab">
+      <h3 class="h3">What the weak-spot screen counts, and what it doesn't claim</h3>
+      <p>The screen flags the chemical changes that speed up with heat and drive refrigeration needs: oxidation of methionine and tryptophan, deamidation of asparagine (counted double before glycine) and glutamine, and isomerization of aspartate.<sup><a href="#ref-20">20</a></sup> The original Chlorotoxin carries three oxidation-prone methionines and two glutamines. Every Chlorotoxin design on the best-trade-offs front removes all three methionines. And 79% of Chlorotoxin and 71% of Plectasin front designs improve burden and weak spots at once, so we aren't trading stability for cost: both claims can be made about the same molecule.</p>
+      <p>We selected designs that remove these heat-accelerated breakdown routes while keeping the full cysteine-bond framework. <strong>Reduced refrigeration dependence is the design intent.</strong> Confirming it needs accelerated stability testing we haven't done. We have not measured or predicted a melting temperature, so we don't call anything "thermally stable".</p>
+    </div>
+
+    <div class="bar">
+      <p><strong>What a lower burden has to turn into.</strong> A predicted burden cut is a signal, not a saving. Our bar is a real manufacturing cost cut of about 5%: at that level, a hypothetical manufacturer with $500,000 a year in affected production costs pays back the license and setup within the first year (worked through under <a href="#business">Business</a>). That gives the experiments a clear target.</p>
+    </div>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Performance metrics">
+      <table class="tbl">
+        <caption>Quantitative performance<sup><a href="#ref-24">24</a></sup><span class="tbl__note">Burdens use one fixed energy-accounting convention throughout. Percentage cuts barely move between conventions, but absolute burdens do.</span></caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">Chlorotoxin</th><th scope="col">Plectasin</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Candidates evaluated</th><td>3,727</td><td>3,901</td></tr>
+          <tr><th scope="row">Best trade-offs (Pareto-optimal)</th><td>114</td><td>97</td></tr>
+          <tr><th scope="row">Original peptide's metabolic burden</th><td>4.09%</td><td>4.51%</td></tr>
+          <tr><th scope="row">Maximum predicted burden reduction</th><td>24.5%</td><td>27.8%</td></tr>
+          <tr><th scope="row">Selected lead burden reduction</th><td>20.3%</td><td>24.7%</td></tr>
+          <tr><th scope="row">Lead's predicted burden</th><td>3.26%</td><td>3.40%</td></tr>
+          <tr><th scope="row">Positions changed in the lead</th><td>15 of 20</td><td>21 of 27</td></tr>
+          <tr><th scope="row">Lead degradation liability index</th><td>3.50 → 0</td><td>5.25 → 0</td></tr>
+          <tr><th scope="row">Best trade-offs with no methionine left</th><td>114 of 114</td><td>90 of 97</td></tr>
+          <tr><th scope="row">Best trade-offs improving both burden and weak spots</th><td>90 of 114 (79%)</td><td>69 of 97 (71%)</td></tr>
+          <tr><th scope="row">Native cysteines preserved in the lead</th><td>8 of 8</td><td>6 of 6</td></tr>
+          <tr><th scope="row">Optimization runtime</th><td>4.9 min</td><td>4.6 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="checks">
+      <h3 class="h3 checks__title">How we checked our own work</h3>
+      <div class="checks__grid">
+        <p><strong>The metabolic model reproduces published values.</strong> The unburdened growth rate (0.877 per hour) matches the published iML1515 result exactly, and the original burdens of 4.09% (Chlorotoxin) and 4.51% (Plectasin) match the reference values to four significant figures.</p>
+        <p><strong>We report a component that lost.</strong> We tested three search methods against a random baseline. Our Monte Carlo component came in below random, and we know why, so we don't count it as a contribution (figure below).</p>
+        <p><strong>It isn't standard optimization in disguise.</strong> We compared against a common stability-style score (instability index plus hydrophobicity). The two methods share none of their best designs: 0 of 52 for Chlorotoxin and 0 of 51 for Plectasin. The effect sizes are large (Cohen's d of −5.56 and −5.88, p below 10⁻⁹).</p>
+        <p><strong>The reason is lysine, and it can be tested.</strong> The microbe builds lysine through a long pathway that costs about 30.3 ATP-equivalents, against 15.3 for glutamate and 11.7 for alanine. A chemistry-based score can't see that, so its best designs carry 2.0 times (Chlorotoxin) and 19.1 times (Plectasin) more lysine than ours.</p>
+      </div>
+
+      <figure class="opt">
+        <figcaption><strong>Our graph-enhanced optimizer beat random sampling, narrowly on Chlorotoxin. Our Monte Carlo component lost to it.</strong> Predicted burden reduction of the best design found. The Monte Carlo step never read the burden objective, so it behaved as greedy sampling, not tree search.</figcaption>
+        <div class="opt__grid" role="img" aria-label="Best burden reduction by search method. Graph-enhanced NSGA-II: Chlorotoxin 24.5%, Plectasin 27.8%. Random baseline: 24.4% and 25.4%. Monte Carlo operator: 16.1% and 18.0%.">
+          <p class="opt__head"><span></span><span>Chlorotoxin</span><span>Plectasin</span></p>
+          <p class="opt__row"><b>Graph-enhanced NSGA-II</b><span class="opt__bar opt__bar--us" style="--v:24.5"><i>24.5%</i></span><span class="opt__bar opt__bar--us" style="--v:27.8"><i>27.8%</i></span></p>
+          <p class="opt__row"><b>Random baseline</b><span class="opt__bar" style="--v:24.4"><i>24.4%</i></span><span class="opt__bar" style="--v:25.4"><i>25.4%</i></span></p>
+          <p class="opt__row"><b>Monte Carlo component</b><span class="opt__bar" style="--v:16.1"><i>16.1%</i></span><span class="opt__bar" style="--v:18.0"><i>18.0%</i></span></p>
+        </div>
+      </figure>
+
+      <div class="checks__grid checks__grid--shape">
+        <p><strong>Shape was checked three ways:</strong> similarity to the experimentally solved structure (TM-score, where 1 means identical), the model's confidence in its own prediction (pLDDT), and whether the original cysteine bonds re-form. These ran on <em>earlier</em> Chlorotoxin candidates. Of six folded in software, four recovered the native bonds from geometry alone, and two passed all three checks at about 14% lower predicted burden.</p>
+        <p><strong>The checks caught two bad designs.</strong> The most extreme design of that round failed all three (pLDDT 45, TM-score 0.447, bonds rewired to the wrong partners). Another scored 0.791 on similarity but was missing one of its four bonds, which only the bond check caught. That's why we run three controls, not one.</p>
+      </div>
+
+      <figure class="ladder">
+        <figcaption><strong>The shape score is meaningful at this size, even though it never reaches 0.5.</strong> Chlorotoxin has only 36 residues. The usual 0.5 "same fold" cutoff comes from much longer proteins, and at this length a model within 1.65 Å of the real structure can't score above about 0.49 under even error. So we calibrated the score against known cases.</figcaption>
+        <div class="ladder__scroll" tabindex="0" role="region" aria-label="Calibration ladder (scrolls sideways on small screens)">
+        <svg viewBox="0 0 640 188" role="img" aria-labelledby="ld-t ld-d">
+          <title id="ld-t">TM-score calibration ladder for Chlorotoxin</title>
+          <desc id="ld-d">Scrambled sequence 0.15. Structurally broken design 0.45. Software-folded wild type versus experiment 0.57. AlphaFold wild type versus experiment 0.64. Experimental conformers against each other 0.67 to 0.76. Identical 1.00.</desc>
+          <line x1="30" y1="96" x2="610" y2="96" class="ld-axis"/>
+          <g class="ld-ticks"><text x="30" y="124">0</text><text x="175" y="124">0.25</text><text x="320" y="124">0.5</text><text x="465" y="124">0.75</text><text x="610" y="124">1</text></g>
+          <rect x="419" y="86" width="52" height="20" class="ld-band"/>
+          <g class="ld-dots">
+            <circle cx="117" cy="96" r="7"/><circle cx="291" cy="96" r="7"/><circle cx="361" cy="96" r="7"/><circle cx="401" cy="96" r="7" class="ld-hl"/><circle cx="610" cy="96" r="7"/>
+          </g>
+          <g class="ld-lbl">
+            <text x="117" y="62" text-anchor="middle">0.15</text><text x="117" y="46" text-anchor="middle" class="ld-sub">scrambled sequence</text>
+            <text x="291" y="62" text-anchor="middle">0.45</text><text x="291" y="46" text-anchor="middle" class="ld-sub">broken design</text>
+            <text x="355" y="150" text-anchor="middle">0.57</text><text x="355" y="166" text-anchor="middle" class="ld-sub">our folding</text>
+            <text x="401" y="62" text-anchor="middle" class="ld-hl-t">0.64</text><text x="401" y="46" text-anchor="middle" class="ld-sub">AlphaFold</text>
+            <text x="462" y="150" text-anchor="middle">0.67–0.76</text><text x="462" y="166" text-anchor="middle" class="ld-sub">experiment vs itself</text>
+            <text x="610" y="62" text-anchor="end">1.00</text><text x="610" y="46" text-anchor="end" class="ld-sub">identical</text>
+          </g>
+        </svg>
+        </div>
+        <p class="ladder__note">Our software folding of the original peptide scores 0.57 against the experimental structure. AlphaFold's model, despite far higher self-confidence, scores only 0.07 higher (0.64, 1.65 Å), so the predictor wasn't the bottleneck. A scrambled sequence scores 0.15 and a broken design 0.45, so the score does tell good from bad.</p>
+      </figure>
+
+      <p class="checks__more"><strong>Where the full metabolic model doesn't add much.</strong> Swapping it for a simple per-residue ATP table gives the same best Chlorotoxin design and a burden penalty of +0.3% (Chlorotoxin) and +2.5% (Plectasin). We read that agreement as a check that the burden signal is real, not an artifact of one model. We expect the full model to matter for sequences rich in aromatic residues, engineered strains, minimal media and high expression, and that is a next experiment. A short peptide of cheap residues in wild-type <i>E. coli</i> is the case where a table should work.</p>
+    </div>
+
+    <aside class="limits" aria-labelledby="limits-title">
+      <h3 id="limits-title" class="h3">What these numbers don't show</h3>
+      <ul>
+        <li>Burden reductions measure improvement inside our metabolic model. They are not the same as cuts in manufacturing cost.</li>
+        <li>We haven't run any activity, potency or efficacy test. The most we claim is that the cysteine framework and selected functional residues are preserved.</li>
+        <li>None of the latest leads has been folded. Their shape score is a ProteinMPNN score calibrated against the earlier folding round, not a validated fold. Plectasin has never been folded in any run, so structure claims are about Chlorotoxin only.</li>
+        <li>No unfolding temperature was measured or predicted, and no stability study has been run. Shelf-life gains need accelerated stability testing.</li>
+        <li>Known gaps: the metabolic dependency graph used local data because an online database was unreachable during the runs; 15 folding-software failures per run are recorded, not skipped; no variation data exists for Plectasin; and the literature on this scaffold's stability was read at abstract level only, so we quote no specific figures from it.</li>
+      </ul>
+    </aside>
+
+    <details class="setup">
+      <summary>Setup and reproducibility</summary>
+      <dl>
+        <div><dt>Metabolic model</dt><dd><i>E. coli</i> iML1515: 1,516 genes, 2,712 reactions, 1,877 metabolites. Every candidate is scored with full flux balance analysis.</dd></div>
+        <div><dt>Structure score</dt><dd>ProteinMPNN (v_48_002), unconditional, no backbone noise, sampling temperature 0.1.</dd></div>
+        <div><dt>Optimizer</dt><dd>NSGA-II, population 30, 50 generations, two objectives: structure score and metabolic burden. Global random seed 42. Both runs reproduce exactly, on a CPU, in under five minutes.</dd></div>
+        <div><dt>Chlorotoxin</dt><dd>PDB entry 1CHL, 36 residues: 16 held fixed, 20 changeable, 8 cysteines (4 bonds).</dd></div>
+        <div><dt>Plectasin</dt><dd>PDB entry 1ZFU, 40 residues: 13 held fixed, 27 changeable, 6 cysteines (3 bonds).</dd></div>
+        <div><dt>Checks</dt><dd>Both native sequences were verified residue by residue against the deposited structure before any optimization. AlphaFold comparison uses database entry AF-P45639-F1.</dd></div>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="sec" id="proven" aria-labelledby="proven-title">
+  <div class="wrap progress">
+    <div>
+      <h2 id="proven-title" class="h2">What's validated, and what comes next.</h2>
+      <p class="lead">Commercial development starts only once selected candidates keep their biological activity and show a measurable production or storage advantage.</p>
+      <ul class="done">
+        <li>A working pipeline, run on two peptides in under five minutes each on a standard computer</li>
+        <li>Metabolic model checked against published reference values</li>
+        <li>One lead design selected per peptide</li>
+        <li>Shape checks in place, including one that caught a false pass</li>
+      </ul>
+    </div>
+    <div class="road">
+      <h3 class="h3">Next 12–18 months</h3>
+      <ol>
+        <li><strong>Finish lead selection.</strong> Fold the latest leads in software, starting with the Chlorotoxin lead, then more shape and functional-site checks, plus predictors for clumping (aggregation), solubility and degradation.</li>
+        <li><strong>Set up an experimental partnership.</strong> A partner lab runs expression, biological activity and accelerated stability experiments.</li>
+        <li><strong>Test against the originals.</strong> Redesigned sequences compared with native controls for expression yield, activity and accelerated chemical stability.</li>
+        <li class="road__gate"><strong>Go or no-go.</strong> Commercial development only if candidates keep activity and show measurable production or storage advantages.</li>
+      </ol>
+      <p class="small">Also planned: host-specific optimization across microbial strains and manufacturing conditions, more peptides, and manufacturing cost and distribution models.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="business" aria-labelledby="business-title">
+  <div class="wrap">
+    <h2 id="business-title" class="h2 h2--wide">We license molecules, not software, and put affordability in the contract.</h2>
+
+    <p class="chain" role="img" aria-label="Value chain: BioForge supplies an optimized sequence and license to developers, contract manufacturers and regional facilities, who manufacture; regulators approve; healthcare organizations procure.">
+      <span class="chain__us">BioForge<small>optimized sequence + license</small></span>
+      <span class="chain__ar" aria-hidden="true">→</span>
+      <span>Developers, CDMOs, regional facilities<small>manufacture</small></span>
+      <span class="chain__ar" aria-hidden="true">→</span>
+      <span>Regulators<small>approve</small></span>
+      <span class="chain__ar" aria-hidden="true">→</span>
+      <span>Healthcare organizations<small>procure</small></span>
+    </p>
+
+    <div class="biz">
+      <div class="biz__main">
+        <h3 class="h3 h3--big">Pilot first, license second, then a share of real savings.</h3>
+        <p>A manufacturer starts with a $20,000 pilot: we redesign a peptide from their program, and a lab compares it with the original for expression, activity and stability. If it works, they take a $10,000 development-stage license. After that, we earn 20% of the manufacturing savings they verify, net of any added recurring production costs. Commercial payments begin only after successful validation and commercialization.<sup><a href="#ref-25">25</a>,<a href="#ref-26">26</a></sup></p>
+        <p>We don't build factories. We partner with manufacturers that already have them, which keeps our capital needs low and lets partners use the manufacturing, regulatory and distribution capabilities they already run.</p>
+      </div>
+      <div class="biz__side">
+        <h3 class="h3">Affordability is in the license</h3>
+        <p>Cheaper manufacturing doesn't automatically mean cheaper medicine. So our licenses carry regional affordability requirements, transparent pricing, reduced fees and non-exclusive manufacturing rights where appropriate. Because they're contract terms, they bind the manufacturer.</p>
+        <p class="todo-line">TODO: how compliance with the affordability terms would be checked.</p>
+        <h3 class="h3">Intellectual property</h3>
+        <p>We keep our computational methods in-house and intend to pursue patent protection for eligible redesigned peptide sequences (provisional filing planned). Licenses follow standard biotech technology-transfer practice: field-of-use rights, milestone payments and performance-based compensation.<sup><a href="#ref-25">25</a></sup></p>
+      </div>
+    </div>
+
+    <div class="money">
+      <div class="money__col">
+        <h3 class="h3">Pricing <span class="pill">preliminary assumptions</span></h3>
+        <dl class="prices">
+          <div><dt>Partner-funded pilot (redesign plus lab comparison)</dt><dd>$20,000</dd></div>
+          <div><dt>Development-stage sequence license, upfront</dt><dd>$10,000</dd></div>
+          <div><dt>Share of verified manufacturing savings, after commercialization</dt><dd>20%</dd></div>
+          <div><dt>Our direct cost per pilot</dt><dd>≈$15,000</dd></div>
+        </dl>
+        <p class="ex"><strong>How the pilot price is built.</strong> Published university lab rates list expression screening at $850, expression at $525 and purification at $2,250 per sequence.<sup><a href="#ref-27">27</a>,<a href="#ref-28">28</a></sup> Testing two sequences, the original and the redesign, costs $7,250 in production testing alone. Analysis, staff time, redesign work and assays bring the direct cost to about $15,000, a 25% margin on a $20,000 pilot.</p>
+        <svg class="exbar" viewBox="0 0 400 34" role="img" aria-label="$15,000 direct cost and $5,000 margin out of a $20,000 pilot."><rect x="0" y="0" width="300" height="34" class="eb-a"/><rect x="300" y="0" width="100" height="34" class="eb-b"/><text x="10" y="22" class="eb-t eb-t--light">$15,000 direct cost</text><text x="310" y="22" class="eb-t">$5,000</text></svg>
+        <p class="small">Preliminary, cost-based planning assumptions that still need customer discovery, lab validation and negotiated partner agreements.<sup><a href="#ref-29">29</a></sup></p>
+      </div>
+      <div class="money__col">
+        <h3 class="h3">What a 5% real cost cut is worth to a customer</h3>
+        <p class="ex">Take a hypothetical manufacturer spending $500,000 a year on the production costs a redesign would affect. A 5% real cost cut saves them <mark>$25,000</mark> a year. That covers the $10,000 license, $10,000 of implementation and our 20% share ($5,000), so they break even within the first year. We use this as a screen, and prioritize manufacturers whose potential savings justify adopting.</p>
+        <svg class="exbar" viewBox="0 0 400 34" role="img" aria-label="$25,000 of savings covers a $10,000 license, $10,000 of implementation and a $5,000 savings share."><rect x="0" y="0" width="160" height="34" class="eb-a"/><rect x="160" y="0" width="160" height="34" class="eb-c"/><rect x="320" y="0" width="80" height="34" class="eb-b"/><text x="10" y="22" class="eb-t eb-t--light">License $10k</text><text x="170" y="22" class="eb-t">Setup $10k</text><text x="328" y="22" class="eb-t">Share $5k</text></svg>
+        <h3 class="h3 money__h">Illustrative years, not forecasts</h3>
+        <p class="ex">Year 2: four pilots and two development-stage licenses bring in <strong>$100,000</strong>, against $60,000 of direct pilot costs and $40,000 of operating costs, which breaks even. Year 3: eight pilots and five licenses bring in <strong>$210,000</strong>. Neither includes savings-sharing payments.<sup><a href="#ref-29">29</a></sup></p>
+      </div>
+    </div>
+
+    <div class="fund">
+      <h3 class="h3 h3--big">$75,000 over 12–18 months to get a redesigned sequence through the lab.</h3>
+      <div class="stack" aria-hidden="true">
+        <span class="s1" style="--w:53.333%"></span><span class="s2" style="--w:16%"></span><span class="s3" style="--w:10.667%"></span><span class="s4" style="--w:6.667%"></span><span class="s5" style="--w:13.333%"></span>
+      </div>
+      <ul class="stack__key">
+        <li><i class="s1"></i><span>Experimental validation</span><b>$40,000</b></li>
+        <li><i class="s2"></i><span>Computational research and development</span><b>$12,000</b></li>
+        <li><i class="s3"></i><span>Intellectual property and legal</span><b>$8,000</b></li>
+        <li><i class="s4"></i><span>Customer discovery and pilot development</span><b>$5,000</b></li>
+        <li><i class="s5"></i><span>Contingency</span><b>$10,000</b></li>
+      </ul>
+      <p class="small">The lab line is priced from published University of Iowa and Iowa State University rates: testing six original and redesigned sequences, including expression, purification, analysis, staff time and assays, comes to about $39,938.<sup><a href="#ref-27">27</a>,<a href="#ref-28">28</a></sup> The budget assumes access to partner labs and excludes full regulatory approval and commercial manufacturing.</p>
+      <p class="small">Funding: innovation awards, university research partnerships and eligible NSF or USDA SBIR/STTR grants (federal small-business research funding) for technical validation; partner-funded pilots for commercially relevant testing; then accelerator funding and strategic investment for intellectual property and commercialization. First milestone: an experimentally validated sequence and a development-stage licensing partnership.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="market" aria-labelledby="market-title">
+  <div class="wrap">
+    <h2 id="market-title" class="h2 h2--wide">We start in veterinary medicine, then move toward underserved human healthcare.</h2>
+    <p class="lead mkt__why">Why animals first: some veterinary products qualify for alternative regulatory pathways, which makes animal health a more manageable first market.<sup><a href="#ref-4">4</a>,<a href="#ref-5">5</a></sup> It's where we prove the approach before taking it to underserved human healthcare, the goal behind this whole project.</p>
+
+    <dl class="mk__sizes">
+      <div class="mk__size mk__size--first">
+        <dt>Where we start</dt>
+        <dd class="mk__n">$38.6B</dd>
+        <dd class="mk__d">2024 revenue of the 20 largest animal health companies.<sup><a href="#ref-4">4</a></sup></dd>
+      </div>
+      <div class="mk__size">
+        <dt>Related manufacturing market</dt>
+        <dd class="mk__n">$3.1B <span aria-label="to">→</span> $8.1B</dd>
+        <dd class="mk__d">Peptide and oligonucleotide contract manufacturing (CDMO), 2025 to 2033, projected.<sup><a href="#ref-9">9</a></sup></dd>
+      </div>
+      <div class="mk__size">
+        <dt>Whole peptide market</dt>
+        <dd class="mk__n">$52.6B–$140.9B</dd>
+        <dd class="mk__d">Global peptide therapeutics in 2025, depending on how the market is defined.<sup><a href="#ref-7">7</a>,<a href="#ref-8">8</a></sup></dd>
+      </div>
+    </dl>
+    <p class="mk__fine">These are broader industry numbers, not BioForge's directly addressable market. Our first segment is recombinant peptide programs with measurable manufacturing or storage constraints.</p>
+
+    <div class="mk__block">
+      <h3 class="mk__h">Who buys</h3>
+      <dl class="rows">
+        <div><dt>First customers</dt><dd>Veterinary drug developers and contract manufacturers that already make peptides in microbes.</dd></div>
+        <div><dt>Then</dt><dd>Regional biomanufacturers and pharmaceutical companies with recombinant peptide programs.</dd></div>
+        <div><dt>What they care about</dt><dd><strong>Manufacturers:</strong> yield, operating costs, scalability and product stability. <strong>Regional facilities:</strong> products that fit the equipment they already have. <strong>Healthcare organizations:</strong> affordability and reliable distribution.</dd></div>
+        <div><dt>Who pays</dt><dd>Manufacturers and developers, usually. Governments, philanthropies and global health institutions may subsidize accessibility-focused projects.</dd></div>
+        <div><dt>How we find them</dt><dd>Biotech conferences, university commercialization networks, direct outreach and this website.</dd></div>
+      </dl>
+    </div>
+
+    <div class="mk__block">
+      <h3 class="mk__h">Where we sit in the industry</h3>
+      <div class="stat">
+        <p class="stat__n">5 of 129</p>
+        <p class="stat__t">AI-enabled therapeutics in clinical development had reached Phase III in a 2026 analysis.<sup><a href="#ref-3">3</a></sup> Discovery alone doesn't get drugs to patients.</p>
+      </div>
+      <p class="mk__pos"><strong>We don't compete to find the most potent new drug.</strong> We redesign existing peptides to improve the economics of making and distributing them, as a design-and-licensing partner that works alongside the rest of the industry.</p>
+    </div>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Competitor comparison">
+      <table class="tbl tbl--compete">
+        <caption>How BioForge compares</caption>
+        <thead><tr><th scope="col">Competitor</th><th scope="col">What they offer</th><th scope="col">What BioForge does differently</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cradle</th><td>AI-guided protein engineering software</td><td>Host-level metabolic production optimization</td></tr>
+          <tr><th scope="row">XtalPi PepiX</th><td>AI discovery and automated experimental screening</td><td>Accessibility-driven redesign of established scaffolds</td></tr>
+          <tr><th scope="row">Gubra streaMLine</th><td>Peptide discovery and optimization</td><td>Regional manufacturing and distribution economics</td></tr>
+          <tr><th scope="row">PeptiVerse</th><td>Computational peptide property prediction</td><td>Integrated metabolic and structural optimization</td></tr>
+          <tr><th scope="row">Codon optimization</th><td>Improved expression through DNA redesign</td><td>Redesign of the peptide's amino acid composition</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="three">
+      <p class="three__lead">In our preliminary review, no competitor advertised all three of these together.<sup><a href="#ref-10">10</a>,<a href="#ref-11">11</a>,<a href="#ref-12">12</a>,<a href="#ref-13">13</a>,<a href="#ref-14">14</a></sup></p>
+      <ol class="three__list">
+        <li>Genome-scale metabolic burden optimization</li>
+        <li>Degradation screening</li>
+        <li>Accessibility-conditioned sequence licensing</li>
+      </ol>
+      <p class="three__note">Manufacturers get optimized designs without buying or running complex software, and the lightweight architecture works with partners in different regions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="refs" id="references" aria-labelledby="refs-title">
+  <div class="wrap">
+    <h2 id="refs-title" class="h3">References</h2>
+    <ol class="reflist">
+      <li id="ref-1">World Health Organization and World Bank. (2025). <cite>Tracking Universal Health Coverage: 2025 Global Monitoring Report.</cite> <a href="https://www.who.int/news/item/06-12-2025-most-countries-make-progress-towards-universal-health-coverage-but-major-challenges-remain-who-world-bank-report-finds">who.int</a></li>
+      <li id="ref-2">World Health Organization. <cite>Extended Controlled Temperature Conditions (ECTC).</cite> WHO-supported consultations on temperature-stable vaccines and pharmaceutical distribution infrastructure. <a href="https://www.who.int/teams/health-product-policy-and-standards/standards-and-specifications/norms-and-standards/vaccine-standardization/extended-controlled-temperature-conditions">who.int</a></li>
+      <li id="ref-3">Artificial intelligence-enabled drug discovery: A growing but largely early-stage clinical pipeline. (2026). <cite>Cancer Treatment Reviews.</cite> <a href="https://doi.org/10.1016/j.ctrv.2026.103223">doi:10.1016/j.ctrv.2026.103223</a></li>
+      <li id="ref-4">HealthforAnimals. <cite>Economic Value of the Animal Health Sector.</cite> <a href="https://healthforanimals.org/reports/economic-value-of-the-animal-health-sector/">healthforanimals.org</a></li>
+      <li id="ref-5">U.S. Food and Drug Administration. <cite>FDA Regulation of Animal Drugs.</cite> <a href="https://www.fda.gov/animal-veterinary/resources-you/fda-regulation-animal-drugs">fda.gov</a></li>
+      <li id="ref-6">Mygind, P. H., et al. (2005). Plectasin is a peptide antibiotic with therapeutic potential from a saprophytic fungus. <cite>Nature</cite>, 437, 975–980. <a href="https://doi.org/10.1038/nature04051">doi:10.1038/nature04051</a></li>
+      <li id="ref-7">Grand View Research. <cite>Peptide Therapeutics Market Size, Share &amp; Trends Analysis Report.</cite> <a href="https://www.grandviewresearch.com/industry-analysis/peptide-therapeutics-market">grandviewresearch.com</a></li>
+      <li id="ref-8">Precedence Research. <cite>Peptide Therapeutics Market Size, Share, and Trends.</cite> <a href="https://www.precedenceresearch.com/peptide-therapeutics-market">precedenceresearch.com</a></li>
+      <li id="ref-9">Grand View Research. <cite>Peptide and Oligonucleotide CDMO Market Size, Share &amp; Trends Analysis Report.</cite> <a href="https://www.grandviewresearch.com/">grandviewresearch.com</a> <span class="todo-chip">TODO</span>full report URL.</li>
+      <li id="ref-10">Cradle. <cite>AI-Powered Peptide Engineering.</cite> <a href="https://www.cradle.bio/modality/peptide">cradle.bio</a></li>
+      <li id="ref-11">XtalPi. <cite>PepiX Peptide Discovery Platform.</cite> <a href="https://en.xtalpi.com/pepix/">en.xtalpi.com</a></li>
+      <li id="ref-12">Gubra. <cite>streaMLine Peptide Discovery and Optimization Platform.</cite> <a href="https://www.gubra.dk/discovery/streamline/">gubra.dk</a></li>
+      <li id="ref-13">University of Pennsylvania School of Engineering and Applied Science. <cite>AI Platform Could Speed Peptide Drug Discovery.</cite> <a href="https://www.engineering.upenn.edu/stories/ai-platform-could-speed-peptide-drug-discovery/">engineering.upenn.edu</a></li>
+      <li id="ref-14">National Library of Medicine. Research on codon optimization and recombinant protein expression. <cite>PubMed Central</cite>, PMC12010093. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12010093/">pmc.ncbi.nlm.nih.gov</a></li>
+      <li id="ref-15">Dauparas, J., et al. (2022). Robust deep learning-based protein sequence design using ProteinMPNN. <cite>Science</cite>, 378(6615), 49–56. <a href="https://doi.org/10.1126/science.add2187">doi:10.1126/science.add2187</a></li>
+      <li id="ref-16">Lin, Z., et al. (2023). Evolutionary-scale prediction of atomic-level protein structure with a language model. <cite>Science</cite>, 379(6637), 1123–1130. <a href="https://doi.org/10.1126/science.ade2574">doi:10.1126/science.ade2574</a></li>
+      <li id="ref-17">Monk, J. M., et al. (2017). iML1515, a knowledgebase that computes <i>Escherichia coli</i> traits. <cite>Nature Biotechnology</cite>, 35, 904–908. <a href="https://doi.org/10.1038/nbt.3956">doi:10.1038/nbt.3956</a></li>
+      <li id="ref-18">Ebrahim, A., Lerman, J. A., Palsson, B. O., &amp; Hyduke, D. R. (2013). COBRApy: COnstraints-Based Reconstruction and Analysis for Python. <cite>BMC Systems Biology</cite>, 7, 74. <a href="https://doi.org/10.1186/1752-0509-7-74">doi:10.1186/1752-0509-7-74</a></li>
+      <li id="ref-19">Deb, K., Pratap, A., Agarwal, S., &amp; Meyarivan, T. (2002). A fast and elitist multiobjective genetic algorithm: NSGA-II. <cite>IEEE Transactions on Evolutionary Computation</cite>, 6(2), 182–197. <a href="https://doi.org/10.1109/4235.996017">doi:10.1109/4235.996017</a></li>
+      <li id="ref-20">Nugrahadi, P. P., et al. (2023). Research on pharmaceutical peptide degradation pathways. <cite>Pharmaceutics</cite>, 15(3), 935. <a href="https://doi.org/10.3390/pharmaceutics15030935">doi:10.3390/pharmaceutics15030935</a></li>
+      <li id="ref-21">Ojeda, P. G., et al. (2014). Research on chlorotoxin and disulfide-bond structure. <cite>Future Medicinal Chemistry.</cite> <a href="https://doi.org/10.4155/fmc.14.93">doi:10.4155/fmc.14.93</a></li>
+      <li id="ref-22">Herzig, V., &amp; King, G. F. (2015). Research on the stability of inhibitor cystine knot peptide scaffolds. <cite>Toxins</cite>, 7(10), 4366–4380. <a href="https://doi.org/10.3390/toxins7104366">doi:10.3390/toxins7104366</a></li>
+      <li id="ref-23">Lippens, G., Najib, J., Wodak, S. J., &amp; Tartar, A. (1995). NMR sequential assignments and solution structure of chlorotoxin, a small scorpion toxin that blocks chloride channels. <cite>Biochemistry.</cite> <a href="https://doi.org/10.1021/bi00001a003">doi:10.1021/bi00001a003</a></li>
+      <li id="ref-24">BioForge Research Team. (2026, December 15). <cite>BioForge Verified Claims Reference and Computational Experiment Results.</cite> Internal research documentation: computational benchmarks, candidate optimization results, structural validation and degradation liability analyses. <span class="todo-chip">TODO</span>link to the research repository once the team confirms it contains no peptide sequences.</li>
+      <li id="ref-25">World Intellectual Property Organization (WIPO). <cite>A Primer on Technology Transfer in the Field of Biotechnology: Technology Transfer in Biotechnology, Continuum of Agreements.</cite> <a href="https://www.wipo.int/web-publications/a-primer-on-technology-transfer-in-the-field-of-biotechnology/en/7-technology-transfer-in-biotechnology-continuum-of-agreements.html">wipo.int</a></li>
+      <li id="ref-26">University of California San Diego, Office of Innovation and Commercialization. <cite>Licensing Overview.</cite> <a href="https://innovation.ucsd.edu/commercialize/licensing.html">innovation.ucsd.edu</a></li>
+      <li id="ref-27">University of Iowa, Carver College of Medicine, Protein Structure, Analysis, and Design Core. (2026, July). <cite>Instrument and Service Rates.</cite> Published rates for small-scale expression testing, recombinant protein expression, purification and lab personnel, used in BioForge's validation and pilot cost models. <a href="https://proteins.medicine.uiowa.edu/about/rates">proteins.medicine.uiowa.edu</a></li>
+      <li id="ref-28">Iowa State University, Office of Biotechnology, Protein Facility. <cite>Protein Facility Service Rates.</cite> Used to estimate analytical characterization, chromatography, mass spectrometry and peptide-related experimental costs. <a href="https://www.biotech.iastate.edu/protein/rates/">biotech.iastate.edu</a></li>
+      <li id="ref-29">BioForge Research Team. (2026, December). <cite>Preliminary Commercial Feasibility and Financial Model.</cite> Internal financial analysis using published university lab rates, proposed licensing structures, customer break-even analysis, development budgets, pilot unit economics and three-year revenue scenarios. Projections are preliminary planning assumptions, not demonstrated manufacturing savings, confirmed customer commitments or actual revenue.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot dark">
+  <div class="wrap foot__in">
+    <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>BioForge</span></a>
+    <p>Conrad Challenge 2026–27 entry, Health &amp; Nutrition. Sequences shown are schematic. No patent is claimed; provisional filing is planned.</p>
+    <p>© 2026 BioForge</p>
+  </div>
+</footer>
+
+<!-- TESTING ONLY: palette switcher. Delete this block (and the matching JS/CSS) before submitting. -->
+<div class="palette" role="group" aria-label="Color palette (testing)">
+  <span class="palette__lbl">Palette</span>
+  <button type="button" data-set-palette="a" aria-pressed="true"><i style="background:#14251D"></i><i style="background:#365C43"></i><i style="background:#A3E635"></i>A</button>
+  <button type="button" data-set-palette="b" aria-pressed="false"><i style="background:#192321"></i><i style="background:#465B53"></i><i style="background:#C7A76C"></i>B</button>
+</div>
+</body>
+</html>
