@@ -34,9 +34,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css">
-  <script src="molecule.js" defer></script>
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="molecule.js?v=3" defer></script>
+  <script src="main.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -78,13 +78,15 @@
 <section class="sec dark pagetop" id="model" aria-labelledby="model-title">
   <div class="wrap">
     <h1 id="model-title" class="h2 h2--wide">Hold the factory fixed. Make the molecule the variable.</h1>
-    <p class="lead lead--dark">Four short views of the same idea. Drag the molecules to rotate them.</p>
+    <p class="lead lead--dark">Six short views of the same idea. Drag the molecules to rotate them.</p>
 
     <div class="tabs" data-tabs>
       <div class="tabs__list" role="tablist" aria-label="Model views">
         <button role="tab" id="tab-redesign" aria-controls="panel-redesign" aria-selected="true">Before and after</button>
         <button role="tab" id="tab-invert" aria-controls="panel-invert" aria-selected="false" tabindex="-1">The inversion</button>
         <button role="tab" id="tab-atp" aria-controls="panel-atp" aria-selected="false" tabindex="-1">The hidden cost</button>
+        <button role="tab" id="tab-funnel" aria-controls="panel-funnel" aria-selected="false" tabindex="-1">Funnel explorer</button>
+        <button role="tab" id="tab-calc" aria-controls="panel-calc" aria-selected="false" tabindex="-1">Savings calculator</button>
         <button role="tab" id="tab-pareto" aria-controls="panel-pareto" aria-selected="false" tabindex="-1">Pareto explorer</button>
       </div>
 
@@ -148,6 +150,60 @@
             </svg>
             <figcaption class="note">ATP-equivalents per residue, under BioForge's accounting convention.</figcaption>
           </figure>
+        </div>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-funnel" aria-labelledby="tab-funnel" hidden>
+        <div class="fun" data-funnel>
+          <h3 class="h3 h3--big">From thousands of redesigns to two leads.</h3>
+          <div class="seg" role="radiogroup" aria-label="Funnel target">
+            <button role="radio" aria-checked="true" data-ftarget="both">Both peptides</button>
+            <button role="radio" aria-checked="false" data-ftarget="ctx">Chlorotoxin</button>
+            <button role="radio" aria-checked="false" data-ftarget="plec">Plectasin</button>
+          </div>
+          <ol class="fun__stages">
+            <li><button type="button" class="fun__stage" data-stage="0" aria-pressed="true"><span class="fun__n" data-n></span><span class="fun__l">redesigns evaluated</span><span class="fun__bar" aria-hidden="true"><i></i></span></button></li>
+            <li><button type="button" class="fun__stage" data-stage="1" aria-pressed="false"><span class="fun__n" data-n></span><span class="fun__l">best trade-offs <small data-kept></small></span><span class="fun__bar" aria-hidden="true"><i></i></span></button></li>
+            <li><button type="button" class="fun__stage" data-stage="2" aria-pressed="false"><span class="fun__n" data-n></span><span class="fun__l" data-leadlabel>selected leads</span><span class="fun__bar" aria-hidden="true"><i></i></span></button></li>
+          </ol>
+          <div class="fun__detail" aria-live="polite"><p class="fun__dt" data-dt></p><p class="fun__dd" data-dd></p></div>
+          <p class="note">Pick a stage to see what happened there. Bar lengths are on a log scale, so the small numbers stay visible.</p>
+        </div>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-calc" aria-labelledby="tab-calc" hidden>
+        <div class="calc" data-calc>
+          <div class="calc__in">
+            <h3 class="h3 h3--big">What could a redesign be worth to a manufacturer?</h3>
+            <p class="calc__lead">Move the sliders to try a scenario. The pricing is ours. The spend and the cost cut are yours to choose.</p>
+            <div class="calc__field">
+              <label for="calc-spend">Yearly production cost a redesign would affect</label>
+              <output for="calc-spend" id="calc-spend-out"></output>
+              <input type="range" id="calc-spend" min="100000" max="2000000" step="50000" value="500000">
+            </div>
+            <div class="calc__field">
+              <label for="calc-cut">Real manufacturing cost cut</label>
+              <output for="calc-cut" id="calc-cut-out"></output>
+              <input type="range" id="calc-cut" min="0" max="15" step="0.5" value="5">
+            </div>
+            <p class="note">Our bar is about 5%. A predicted burden cut is a signal, not a saving, and we haven't measured a real one yet.</p>
+          </div>
+          <div class="calc__out" aria-live="polite">
+            <div class="calc__bar" data-bar role="img" aria-label=""></div>
+            <ul class="calc__key" aria-hidden="true">
+              <li><i class="b-lic"></i>License</li><li><i class="b-set"></i>Setup</li><li><i class="b-shr"></i>BioForge share</li><li><i class="b-keep"></i>Customer keeps</li>
+            </ul>
+            <dl class="calc__rows">
+              <div><dt>Yearly savings</dt><dd data-c="savings"></dd></div>
+              <div><dt>Development-stage license, upfront</dt><dd>$10,000</dd></div>
+              <div><dt>Setup and implementation</dt><dd>$10,000</dd></div>
+              <div><dt>BioForge share, 20% of savings</dt><dd data-c="share"></dd></div>
+              <div class="calc__tot"><dt>Customer's first year</dt><dd data-c="year1"></dd></div>
+              <div><dt>Each later year</dt><dd data-c="later"></dd></div>
+            </dl>
+            <p class="calc__verdict" data-c="verdict"></p>
+          </div>
+          <p class="note calc__fine">Preliminary assumptions, not a quote or a forecast.<sup><a href="research.html#ref-29">29</a></sup> Assumes no added recurring production costs, which would reduce the savings we share in. The $20,000 pilot is paid first and left out, as in our <a href="research.html#business">worked example</a>.</p>
         </div>
       </div>
 
