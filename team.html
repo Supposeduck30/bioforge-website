@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team | BioForge</title>
+  <meta name="description" content="The BioForge team: five students from two schools and their coach.">
+
+  <!-- SEARCH VISIBILITY: this line hides the site from search engines.
+       Judges can still open it by direct link. Delete it to make the site findable. -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BioForge: engineering therapeutics around the infrastructure communities already have">
+  <meta property="og:description" content="BioForge redesigns peptide drugs to be easier for microbes to make and less prone to breaking down. Our Chlorotoxin lead: 20.3% lower predicted metabolic burden and no flagged chemical weak spots.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14251D">
+
+  <script>
+    /* Palette test toggle: apply the saved choice before first paint. */
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("palette");
+        var p = q || localStorage.getItem("bf-palette");
+        if (p === "a" || p === "b") document.documentElement.setAttribute("data-palette", p);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"></noscript>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="molecule.js?v=6" defer></script>
+  <script src="main.js?v=6" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Proposed mark (TODO: approve or replace with the team's logo) -->
+    <symbol id="mark" viewBox="0 0 32 32">
+      <path d="M5 22 L12 10 L19 22 L26 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="5" cy="22" r="3.6" fill="currentColor"/>
+      <circle cx="12" cy="10" r="3.6" fill="currentColor"/>
+      <circle cx="19" cy="22" r="3.6" fill="currentColor"/>
+      <circle cx="26" cy="11" r="4.4" fill="var(--accent)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="index.html" aria-label="BioForge, home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
+      <span>BioForge</span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav aria-label="Main">
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="model.html">Our model</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="team.html" aria-current="page">Team</a></li>
+        <li><a class="nav__cta" href="index.html#contact">Propose a pilot</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="sec tint pagetop" id="team" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="team__top">
+      <div>
+        <h1 id="team-title" class="h2">Five students from two schools, brought together by computational biology.</h1>
+        <p class="lead">We believe good medicine should reach everyone, no matter where they live, how much they earn, or where they came from. We came together because we care about helping low-income communities, and we wanted to use our shared interest in biology to do that.</p>
+      </div>
+      <figure class="team__fig">
+      <picture class="team__photo team__photo--img">
+        <source type="image/webp" srcset="assets/team-1200.webp 1200w, assets/team.webp 2048w" sizes="(max-width: 900px) 92vw, 46vw">
+        <img src="assets/team.jpg" width="2048" height="1366" loading="lazy" decoding="async" alt="The BioForge team seated around a conference table. From left: Adwaiyth, Ishaan, Thavanesh, Krish and Abhi.">
+      </picture>
+      <figcaption>From left: Adwaiyth, Ishaan, Thavanesh, Krish, Abhi.</figcaption>
+      </figure>
+    </div>
+    <ul class="team" aria-label="Team members">
+      <li class="member">
+        <div class="member__photo" aria-hidden="true">Headshot</div>
+        <p class="member__name">Krish</p>
+        <p class="member__role">Team captain</p>
+        <p class="member__bio">Computational design, algorithm design, framework research, marketing and the website.</p>
+      </li>
+      <li class="member">
+        <div class="member__photo" aria-hidden="true">Headshot</div>
+        <p class="member__name">Thavanesh</p>
+        <p class="member__role">Framework build</p>
+        <p class="member__bio">Computational design. Built the framework from Krish's research and worked on the website.</p>
+      </li>
+      <li class="member">
+        <div class="member__photo" aria-hidden="true">Headshot</div>
+        <p class="member__name">Ishaan</p>
+        <p class="member__role">Biological research</p>
+        <p class="member__bio">Computational design, biological research, documentation and video editing.</p>
+      </li>
+      <li class="member">
+        <div class="member__photo" aria-hidden="true">Headshot</div>
+        <p class="member__name">Adwaiyth</p>
+        <p class="member__role">Business development</p>
+        <p class="member__bio">Computational design, business development, documentation and video editing.</p>
+      </li>
+      <li class="member">
+        <div class="member__photo" aria-hidden="true">Headshot</div>
+        <p class="member__name">Abhi</p>
+        <p class="member__role">Industry outreach</p>
+        <p class="member__bio">Computational design, outreach to industry professionals, business development and documentation.</p>
+      </li>
+    </ul>
+    <div class="coach">
+      <picture class="coach__photo">
+        <source type="image/webp" srcset="assets/coach-400.webp 400w, assets/coach.webp 800w" sizes="150px">
+        <img src="assets/coach.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Jared Almandinger, BioForge team coach">
+      </picture>
+      <div><p class="member__name">Jared Almandinger</p><p class="member__role">Team coach</p></div>
+    </div>
+    <div class="todo"><p class="todo__tag">TODO</p><p>Add a square headshot for each of the five students, and confirm the one-line focus under each name. Photos of minors need parental consent under Conrad rules. Optional: a one-line bio for Mr. Almandinger.</p></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec dark cta" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title" class="cta__title">Got a peptide program held back by production cost or cold storage? <span class="hl-dark">Let's run a pilot.</span></h2>
+    <div class="cta__grid">
+      <p class="lead lead--dark">A pilot redesigns a peptide from your existing program, then compares expression, activity and stability against the original. We're looking for veterinary drug developers, peptide manufacturers and lab partners.</p>
+      <div>
+        <a class="btn btn--accent btn--big" href="mailto:conradchallengewhsjhs@gmail.com?subject=BioForge%20pilot%20partnership">Email the team</a>
+        <p class="cta__addr">conradchallengewhsjhs@gmail.com</p>
+      </div>
+    </div>
+    <div class="todo todo--dark">
+      <p class="todo__tag">TODO</p>
+      <p>Embed the 3–5 minute Innovation Video here (unlisted YouTube or Vimeo link) so the brief, video and website tell one story.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot dark">
+  <div class="wrap foot__in">
+    <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>BioForge</span></a>
+    <p>Conrad Challenge 2026–27 entry, Health &amp; Nutrition. Sequences shown are schematic. No patent is claimed; provisional filing is planned.</p>
+    <p>© 2026 BioForge</p>
+  </div>
+</footer>
+
+<!-- TESTING ONLY: palette switcher. Delete this block (and the matching JS/CSS) before submitting. -->
+<div class="palette" role="group" aria-label="Color palette (testing)">
+  <span class="palette__lbl">Palette</span>
+  <button type="button" data-set-palette="a" aria-pressed="true"><i style="background:#14251D"></i><i style="background:#365C43"></i><i style="background:#A3E635"></i>A</button>
+  <button type="button" data-set-palette="b" aria-pressed="false"><i style="background:#192321"></i><i style="background:#465B53"></i><i style="background:#C7A76C"></i>B</button>
+</div>
+</body>
+</html>
