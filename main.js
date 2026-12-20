@@ -303,51 +303,6 @@
       dataset = j; empty.hidden = true; draw();
     }).catch(function () { /* keep TODO panel */ });
   })();
-  /* ---------------- E. Funnel explorer (figures from the Innovation Brief, quantitative performance) ---------------- */
-  (function () {
-    var root = $("[data-funnel]"); if (!root) return;
-    var F = {
-      both: { n: [7628, 211, 2], lead: "selected leads, one per peptide",
-        d: [
-          "Every redesign the optimizer scored for predicted metabolic burden and fit to the original shape: 3,727 for Chlorotoxin and 3,901 for Plectasin.",
-          "Designs where neither goal can improve without the other getting worse: 114 for Chlorotoxin and 97 for Plectasin. All 114 Chlorotoxin designs have no methionine left, and 90 of Plectasin's 97 do. 79% of Chlorotoxin and 71% of Plectasin front designs improve burden and weak spots together.",
-          "One lead per peptide, picked from the front. Chlorotoxin: burden 20.3% lower, weak-spot index 3.50 to 0. Plectasin: burden 24.7% lower, weak-spot index 5.25 to 0. Both keep every native cysteine. The single most extreme designs (24.5% and 27.8% lower) aren't the leads: they lean on small, cheap residues."
-        ] },
-      ctx: { n: [3727, 114, 1], lead: "selected lead",
-        d: [
-          "Every Chlorotoxin redesign the optimizer scored for predicted metabolic burden and fit to the original shape. The run took 4.9 minutes.",
-          "Designs where neither goal can improve without the other getting worse. All 114 have no methionine left, and 90 of 114 (79%) improve burden and weak spots together.",
-          "The lead: predicted burden 20.3% lower (4.09% to 3.26%), weak-spot index 3.50 to 0, 15 of 20 positions changed, all 8 native cysteines kept. The most extreme design (24.5% lower) isn't the lead because it leans on small, cheap residues."
-        ] },
-      plec: { n: [3901, 97, 1], lead: "selected lead",
-        d: [
-          "Every Plectasin redesign the optimizer scored for predicted metabolic burden and fit to the original shape. The run took 4.6 minutes.",
-          "Designs where neither goal can improve without the other getting worse. 90 of the 97 have no methionine left, and 69 of 97 (71%) improve burden and weak spots together.",
-          "The lead: predicted burden 24.7% lower (4.51% to 3.40%), weak-spot index 5.25 to 0, 21 of 27 positions changed, all 6 native cysteines kept. The most extreme design (27.8% lower) isn't the lead because it leans on small, cheap residues."
-        ] }
-    };
-    var stages = $$(".fun__stage", root), state = { t: "both", s: 0 };
-    var dt = $("[data-dt]", root), dd = $("[data-dd]", root);
-    var TITLES = ["Evaluated", "Best trade-offs (the Pareto front)", "Selected"];
-    function fmt(n) { return n.toLocaleString("en-US"); }
-    function render() {
-      var d = F[state.t], max = Math.log(d.n[0]);
-      stages.forEach(function (b, i) {
-        $("[data-n]", b).textContent = fmt(d.n[i]);
-        var w = i === 0 ? 100 : Math.max(3, (Math.log(d.n[i]) / max) * 100);
-        $(".fun__bar i", b).style.width = w + "%";
-        b.setAttribute("aria-pressed", String(i === state.s));
-      });
-      $("[data-kept]", root).textContent = "(" + (d.n[1] / d.n[0] * 100).toFixed(1) + "% of evaluated)";
-      $("[data-leadlabel]", root).textContent = d.lead;
-      dt.textContent = TITLES[state.s] + ": " + fmt(d.n[state.s]);
-      dd.textContent = d.d[state.s];
-    }
-    stages.forEach(function (b, i) { b.addEventListener("click", function () { state.s = i; render(); }); });
-    radiogroup($(".seg", root), function (r) { state.t = r.getAttribute("data-ftarget"); render(); });
-    render();
-  })();
-
   /* ---------------- F. Savings calculator (pricing and worked example from the Innovation Brief) ----------------
      License $10,000, setup $10,000 (the brief's worked example), BioForge share 20% of verified savings.
      Break-even cut = (license + setup) / (spend x 0.8). The $20,000 pilot is excluded, as in the brief's example. */
