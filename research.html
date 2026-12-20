@@ -34,9 +34,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script src="molecule.js?v=4" defer></script>
-  <script src="main.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="molecule.js?v=5" defer></script>
+  <script src="main.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -191,7 +191,7 @@
     <div class="stab">
       <h3 class="h3">What the weak-spot screen counts, and what it doesn't claim</h3>
       <p>The screen flags the chemical changes that speed up with heat and drive refrigeration needs: oxidation of methionine and tryptophan, deamidation of asparagine (counted double before glycine) and glutamine, and isomerization of aspartate.<sup><a href="#ref-20">20</a></sup> The original Chlorotoxin carries three oxidation-prone methionines and two glutamines. Every Chlorotoxin design on the best-trade-offs front removes all three methionines. And 79% of Chlorotoxin and 71% of Plectasin front designs improve burden and weak spots at once, so we aren't trading stability for cost: both claims can be made about the same molecule.</p>
-      <p>We selected designs that remove these heat-accelerated breakdown routes while keeping the full cysteine-bond framework. <strong>Reduced refrigeration dependence is the design intent.</strong> Confirming it needs accelerated stability testing we haven't done. We have not measured or predicted a melting temperature, so we don't call anything "thermally stable".</p>
+      <p>We selected designs that remove these heat-accelerated breakdown routes while keeping the full cysteine-bond framework. <strong>Reduced refrigeration dependence is the design intent.</strong> Confirming it needs accelerated stability testing we haven't done.</p>
     </div>
 
     <div class="bar">
@@ -271,16 +271,6 @@
       <p class="checks__more"><strong>Where the full metabolic model doesn't add much.</strong> Swapping it for a simple per-residue ATP table gives the same best Chlorotoxin design and a burden penalty of +0.3% (Chlorotoxin) and +2.5% (Plectasin). We read that agreement as a check that the burden signal is real, not an artifact of one model. We expect the full model to matter for sequences rich in aromatic residues, engineered strains, minimal media and high expression, and that is a next experiment. A short peptide of cheap residues in wild-type <i>E. coli</i> is the case where a table should work.</p>
     </div>
 
-    <aside class="limits" aria-labelledby="limits-title">
-      <h3 id="limits-title" class="h3">What these numbers don't show</h3>
-      <ul>
-        <li>Burden reductions measure improvement inside our metabolic model. They are not the same as cuts in manufacturing cost.</li>
-        <li>We haven't run any activity, potency or efficacy test. The most we claim is that the cysteine framework and selected functional residues are preserved.</li>
-        <li>None of the latest leads has been folded. Their shape score is a ProteinMPNN score calibrated against the earlier folding round, not a validated fold. Plectasin has never been folded in any run, so structure claims are about Chlorotoxin only.</li>
-        <li>No unfolding temperature was measured or predicted, and no stability study has been run. Shelf-life gains need accelerated stability testing.</li>
-        <li>Known gaps: the metabolic dependency graph used local data because an online database was unreachable during the runs; 15 folding-software failures per run are recorded, not skipped; no variation data exists for Plectasin; and the literature on this scaffold's stability was read at abstract level only, so we quote no specific figures from it.</li>
-      </ul>
-    </aside>
 
     <details class="setup">
       <summary>Setup and reproducibility</summary>
